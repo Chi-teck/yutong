@@ -28,12 +28,6 @@ The result is `dist/yutong.html`, a file of about 18 MB. Open it in a browser; i
 - `task light` works out the light again in 3.5 minutes, after changes in the hangar or in the outline of the bus.
   If the bus changed, run `task build` first.
 
-## Check
-
-`task shoot` takes pictures of the finished page from eight sides and saves them in `build/pictures`. It also prints
-errors, network use and the time to draw a frame. It needs Google Chrome and
-[playwright-cli](https://github.com/microsoft/playwright-cli): `npm install -g @playwright/cli`.
-
 ## License
 
 [MIT](LICENSE). It covers the code and the model, not the Yutong name and logo, which belong to their owner.
