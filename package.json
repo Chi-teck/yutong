@@ -1,0 +1,9 @@
+{
+  "name": "yutong-model",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
+  }
+}

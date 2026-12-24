@@ -1,0 +1,40 @@
+# $schema: https://taskfile.dev/schema.json
+version: '3'
+
+tasks:
+  install:
+    desc: Install the npm packages, once after cloning
+    cmd: npm ci
+
+  build:
+    desc: Model the bus in Blender and build the page, about 3 minutes
+    cmd: python3 src/build.py
+
+  page:
+    desc: Rebuild only the page, with the bus of the last build
+    preconditions: &built
+      - sh: test -f build/bus.blend -a -f build/bus.glb
+        msg: 'The bus is not built yet, run "task build" first'
+    cmd: python3 src/build.py page
+
+  light:
+    desc: Work out the light of the hangar again, about 3.5 minutes
+    preconditions: *built
+    cmd: python3 src/build.py light
+
+  open:
+    desc: Open the finished page in the default browser
+    preconditions:
+      - sh: test -f dist/yutong.html
+        msg: 'The page is not built yet, run "task build" first'
+    cmd: xdg-open dist/yutong.html
+
+  shoot:
+    desc: 'Take pictures of the finished page, for example: task shoot VIEWS=F,LS OUT=pictures'
+    summary: |
+      Take pictures of the finished page and print its errors, network use and time to draw a frame.
+
+      VIEWS   any of LS,RS,F,B,FR,FL,RR,RL: left, right, front, back and the corners; all by default
+      OUT     directory for the pictures, build/pictures by default
+    dir: '{{.USER_WORKING_DIR}}'                    # so that OUT can be relative
+    cmd: python3 '{{.ROOT_DIR}}/src/shoot.py' '{{.OUT | default (joinPath .ROOT_DIR "build/pictures")}}' {{.VIEWS}}

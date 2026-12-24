@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yutong ZK6128H coach</title>
+<link rel="icon" href="data:,">
+<style>
+  /* touch-action: two fingers must never zoom the page, as the bus takes all touches that would zoom it back */
+  html, body { margin: 0; height: 100%; overflow: hidden; touch-action: none; background: #cfd5da; font-family: system-ui, sans-serif; color: #16202b; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  #message, noscript { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; font-size: 20px; pointer-events: none; }
+  noscript { background: #cfd5da; }
+  #front { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; }
+  #bottom { position: relative; margin: 0 12px 14px; display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 15px; line-height: 1.5; pointer-events: none; }
+  #hint { box-sizing: border-box; max-width: calc(100vw - 24px); padding: 2px 8px; border-radius: 9px; background: #ffffff8c; text-align: center; text-wrap: balance; transition: opacity 1s; }
+  #hint span { display: inline-block; }
+  #hint.off { opacity: 0; }
+  @media (max-height: 500px) { #hint { position: fixed; top: 10px; } }
+  #dock { align-self: stretch; container-type: inline-size; display: flex; justify-content: center; }
+  #bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 8px 12px; border-radius: 12px; background: #0b111ba8; color: #fff; pointer-events: auto; transition: opacity .5s; }
+  #bar.idle:not(:has(:focus-visible)) { opacity: 0; pointer-events: none; }
+  #bar span { display: flex; gap: 4px; }
+  #bar button { padding: 4px 10px; border: 0; border-radius: 7px; background: #ffffff1a; color: inherit; font: inherit; cursor: pointer; }
+  #bar button:is([aria-pressed=true], [aria-expanded=true]) { background: #2f6fe4; }
+  #bar :focus-visible { outline: 2px solid #9cc0ff; outline-offset: 2px; }
+  #bar svg { display: block; width: 24px; height: 22.5px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  #bar b { font-weight: inherit; }
+  #full path + path, :fullscreen #full path { display: none; }
+  :fullscreen #full path + path { display: inline; }
+  /* The specification lies on the darkened picture; the bar stays bright below it */
+  #info { flex: 1; min-height: 0; display: grid; grid-template-rows: auto minmax(0, auto); align-content: center; box-sizing: border-box; padding: 16px max(20px, (100vw - 1240px) / 2) 14px; color: #fff; color-scheme: dark; font-size: 15px; line-height: 1.4; -webkit-user-select: none; user-select: none; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
+  #info.open { opacity: 1; visibility: visible; transition: opacity .35s; }
+  #info::before { content: ''; position: fixed; inset: 0; z-index: -1; background: #080d15e3; }
+  #info header { padding-bottom: 14px; }
+  #info h2 { margin: 0; font-size: 1.6em; font-weight: 600; line-height: 1.2; }
+  #info p { margin: 2px 0 0; color: #c3cedb; }
+  #text { grid-area: 2 / 1; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; touch-action: pan-y; }
+  #text:focus { outline: 0; }
+  #info.scrolls.keys #text:focus-visible { outline: 1px solid #9cc0ff80; outline-offset: -1px; }
+  #info.open.scrolls #text { pointer-events: auto; }
+  #info.more #text { mask-image: linear-gradient(#000 calc(100% - 64px), #0000 calc(100% - 20px)); }
+  #info.more::after { content: ''; grid-area: 2 / 1; place-self: end center; width: 24px; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3l6 6 6-6'/%3E%3C/svg%3E"); }
+  #groups { display: grid; gap: 14px 3.2em; padding-bottom: 14px; }
+  @media (min-width: 530px) { #groups { grid-template-columns: 1fr 1.2fr; } #groups > div { grid-column: 1; } #groups > div:last-child { grid-area: 1 / 2 / 3; } }
+  @media (min-width: 800px) { #groups { grid-template-columns: 1fr 1fr 1.3fr; } #groups > div, #groups > div:last-child { grid-area: auto; } }
+  #info h3 { margin: 0 0 4px; font-size: 1em; font-weight: 600; color: #9cc0ff; }
+  #info dl { margin: 0; }
+  #info dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: .4em 0; border-top: 1px solid #ffffff40; }
+  #info dt { font-weight: 600; }
+  #info dd { flex-shrink: 1000000; margin: 0; text-align: right; text-wrap: balance; color: #d5dde6; }
+  #info #note { font-size: .9em; }
+  @media (min-width: 1200px) and (min-height: 700px) { #info { font-size: 18px; } #info header { padding-bottom: 28px; } }
+  @media (max-height: 500px) { #info { padding-block: 10px 6px; font-size: 14px; } #info header { padding-bottom: 4px; } #info header p { display: inline; } #info h2 { display: inline; margin-right: 8px; font-size: 1.3em; } #info dl div { padding: .25em 0; } #groups { gap: 6px 2em; padding-bottom: 6px; } }
+  @media (prefers-reduced-motion: reduce) { #info, #info.open { transition: none; } }
+  @media (hover: hover) { #bar button:not([aria-pressed=true], [aria-expanded=true]):hover { background: #ffffff38; } }
+  @media (pointer: coarse) { #bar button { padding: 8px 12px; } }
+  /* Words in wide windows, icons in small ones */
+  @container (min-width: 620px) { #bar svg { display: none; } }
+  @container (max-width: 619.9px) { #bar b { display: none; } }
+  @container (max-width: 365.9px) { #bar { gap: 6px 10px; padding-inline: 8px; } #bar button { padding-inline: 8px; } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="view" role="img" aria-label="3D model of a blue Yutong ZK6128H coach with the Chinese number plate 豫A·F0787. You can turn the bus and zoom in."></canvas>
+<div id="message" role="status">Loading the bus…</div>
+<div id="front">
+<section id="info" aria-labelledby="info-title">
+  <header>
+    <h2 id="info-title">Specification</h2>
+    <p>Yutong ZK6128H (C12&nbsp;PRO)</p>
+  </header>
+  <div id="text" tabindex="-1" role="group" aria-labelledby="info-title">
+  <div id="groups">
+    <div>
+      <h3>Passengers</h3>
+      <dl>
+        <div><dt>Passenger seats</dt><dd>53</dd></div>
+        <div><dt>Air conditioning</dt><dd>Rooftop, 37&nbsp;kW</dd></div>
+        <div><dt>Luggage space</dt><dd>10.5&nbsp;m³</dd></div>
+        <div><dt>Interior height</dt><dd>1,995&nbsp;mm</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3>Dimensions</h3>
+      <dl>
+        <div><dt>Length</dt><dd>12,300&nbsp;mm</dd></div>
+        <div><dt>Width (without mirrors)</dt><dd>2,550&nbsp;mm</dd></div>
+        <div><dt>Height</dt><dd>3,840&nbsp;mm</dd></div>
+        <div><dt>Wheelbase</dt><dd>6,350&nbsp;mm</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3>Technical data</h3>
+      <dl>
+        <div><dt>Engine</dt><dd>Weichai&nbsp;WP10, diesel, 9.7&nbsp;L, Euro&nbsp;V</dd></div>
+        <div><dt>Power</dt><dd>276&nbsp;kW (375&nbsp;PS)</dd></div>
+        <div><dt>Gearbox</dt><dd>FAST, 6-speed manual</dd></div>
+        <div><dt>Suspension</dt><dd>Air</dd></div>
+        <div><dt>Kerb / gross weight</dt><dd>14,700&nbsp;/&nbsp;19,300&nbsp;kg</dd></div>
+        <div><dt>Fuel tank</dt><dd>450&nbsp;L</dd></div>
+        <div><dt>Top speed</dt><dd style="white-space: nowrap">100&nbsp;km/h</dd></div>
+      </dl>
+    </div>
+  </div>
+  <p id="note">Data for the 12.3&nbsp;m long ZK6128H. Individual buses may differ.</p>
+  </div>
+</section>
+<div id="bottom">
+  <div id="hint" hidden><span>Drag to turn the bus.</span> <span>Scroll or pinch to zoom.</span></div>
+  <div id="dock"><div id="bar" role="toolbar" aria-label="Controls" hidden>
+    <span role="group" aria-label="View">
+      <button type="button" data-view="front" aria-pressed="false" aria-label="Front" title="Front (1)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.3V5.2A2.2 2.2 0 0 1 7.2 3h9.6A2.2 2.2 0 0 1 19 5.2v14.1zM5 5.6H1.9v4.8M19 5.6h3.1v4.8M7.8 19.6v1.9M16.2 19.6v1.9M5 13.2h14M8.4 16.3h.1M15.5 16.3h.1"/></svg>
+        <b>Front</b>
+      </button>
+      <button type="button" data-view="side" aria-pressed="false" aria-label="Side" title="Side (2)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 17.2H2V7.6A1.6 1.6 0 0 1 3.6 6h14.6c1.5 0 2.3.7 2.7 2.2l1.1 4.4v4.6h-2.4M9.4 17.2h5.4M2 11.4h19.4"/><circle cx="7" cy="17.4" r="2.1"/><circle cx="17.2" cy="17.4" r="2.1"/></svg>
+        <b>Side</b>
+      </button>
+      <button type="button" data-view="rear" aria-pressed="false" aria-label="Rear" title="Rear (3)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.3V5.2A2.2 2.2 0 0 1 7.2 3h9.6A2.2 2.2 0 0 1 19 5.2v14.1zM7.8 19.6v1.9M16.2 19.6v1.9M5 8.8h14M9 12.5h6M9 15.9h6"/></svg>
+        <b>Rear</b>
+      </button>
+    </span>
+    <button type="button" id="facts" aria-expanded="false" aria-controls="info" aria-label="Specification" title="Specification (I)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.6M12 7.4v.1"/></svg>
+      <b>Specification</b>
+    </button>
+    <button type="button" id="rotate" aria-pressed="false" aria-label="Rotate" title="Rotate (R)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 15.2c3.4-.7 5.8-2.3 5.8-4.4 0-3-4.6-5.4-10.2-5.4S1.8 7.8 1.8 10.8c0 2.5 3.2 4.5 8 5.1M6.8 12.3l3.4 3.6-3.9 3"/></svg>
+      <b>Rotate</b>
+    </button>
+    <button type="button" id="full" aria-label="Full screen" title="Full screen (F)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+      <b>Full screen</b>
+    </button>
+  </div></div>
+</div>
+</div>
+<noscript>Turn on JavaScript in your browser to see the bus.</noscript>
+<script type="application/octet-stream" id="bus">/*BUS*/</script>
+<script type="application/octet-stream" id="hangar">/*HANGAR*/</script>
+<script type="text/plain" id="floor">/*FLOOR*/</script>
+<script type="text/plain" id="detail">/*DETAIL*/</script>
+<script type="text/plain" id="walls">/*WALLS*/</script>
+<script type="text/plain" id="surface">/*SURFACE*/</script>
+<script type="text/plain" id="yard">/*YARD*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

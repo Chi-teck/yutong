@@ -1,0 +1,12 @@
+# Personal files
+/local/
+/.idea/
+/.claude/
+
+# Made by src/build.py
+/build/
+/dist/
+
+node_modules/
+__pycache__/
+.playwright-cli/

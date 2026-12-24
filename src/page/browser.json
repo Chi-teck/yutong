@@ -1,0 +1,2 @@
+{ "browser": { "browserName": "chromium", "launchOptions": { "channel": "chrome", "headless": true, "args": ["--use-angle=gl", "--enable-gpu", "--ignore-gpu-blocklist"] },
+  "contextOptions": { "offline": true, "viewport": { "width": 1600, "height": 900 } } }, "allowUnrestrictedFileAccess": true }
