@@ -3,6 +3,8 @@
 A detailed 3D model of the Yutong ZK6128H coach in a hangar, shown in a single HTML page that works offline. Python
 scripts model everything in Blender, and three.js draws it in the browser.
 
+**[See the bus](https://chi-teck.github.io/yutong/)** (about 18 MB)
+
 The bus is modelled on the real vehicle, not imagined: its shape and details were recreated from hundreds of photos
 found on the internet.
 

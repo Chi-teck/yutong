@@ -29,6 +29,22 @@ tasks:
         msg: 'The page is not built yet, run "task build" first'
     cmd: xdg-open dist/yutong.html
 
+  publish:
+    desc: Put the finished page online at https://chi-teck.github.io/yutong/
+    preconditions:
+      - sh: test -f dist/yutong.html
+        msg: 'The page is not built yet, run "task build" first'
+    cmds:
+      # The page goes out as the only commit of a new repository, so old pages pile up neither here nor on GitHub
+      - rm -rf build/site
+      - git init --quiet --initial-branch=gh-pages build/site
+      - cp dist/yutong.html build/site/index.html
+      - touch build/site/.nojekyll                  # GitHub serves the files as they are
+      - git -C build/site add .
+      - git -C build/site -c user.name="$(git config user.name)" -c user.email="$(git config user.email)" commit --quiet --message='Publish the page'
+      - git -C build/site push --force "$(git remote get-url origin)" gh-pages
+      - rm -rf build/site
+
   shoot:
     desc: 'Take pictures of the finished page, for example: task shoot VIEWS=F,LS OUT=pictures'
     summary: |
