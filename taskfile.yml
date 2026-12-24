@@ -29,6 +29,10 @@ tasks:
         msg: 'The page is not built yet, run "task build" first'
     cmd: xdg-open dist/yutong.html
 
+  lint:
+    desc: Check the Python code for mistakes, without starting Blender
+    cmd: uvx ruff@0.17.8 check --no-cache src
+
   publish:
     desc: Put the finished page online at https://chi-teck.github.io/yutong/
     preconditions:

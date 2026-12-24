@@ -38,7 +38,7 @@ def mirror():
     at = lambda q, z: MIRROR + u * q[:, :1] + w * q[:, 1:] + axis * np.reshape(z, (-1, 1)); shrink = lambda d: o * (1 - d / reach)       # the outline, moved inwards by d
     rows = [(shrink(.0100), .0065), (shrink(.0060), .0100), (shrink(.0020), .0090), (shrink(0), .0050), (shrink(0), -.004), (shrink(.004), -.014), (shrink(.014), -.026), (shrink(.032), -.034), (shrink(.055), -.0375)]
     v = np.concatenate([at(q, z) for q, z in rows]); f = [(i * n + j, (i + 1) * n + j, (i + 1) * n + (j + 1) % n, i * n + (j + 1) % n)[::-1] for i in range(len(rows) - 1) for j in range(n)] + [tuple(range((len(rows) - 1) * n, len(rows) * n))[::-1]]
-    kit_back = kit.sharp(kit.mesh('mirror_inside_back', v.tolist(), [t[::-1] for t in f[:-1]] + [f[-1]], 'in_light', smooth=True), 60)
+    kit.sharp(kit.mesh('mirror_inside_back', v.tolist(), [t[::-1] for t in f[:-1]] + [f[-1]], 'in_light', smooth=True), 60)
     # the glass is slightly round, so that it shows the whole saloon
     rings = [0, .35, .7, 1]; g = np.concatenate([[(0, 0)], *(shrink(.0100) * r for r in rings[1:])]); bow = .0066 + .004 * np.clip(1 - (g / reach) ** 2, 0, 1).prod(1)
     f = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)] + [(1 + n * j + i, 1 + n * (j + 1) + i, 1 + n * (j + 1) + (i + 1) % n, 1 + n * j + (i + 1) % n) for j in range(2) for i in range(n)]

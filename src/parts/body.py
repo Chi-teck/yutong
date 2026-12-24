@@ -102,7 +102,7 @@ def calm(line, reach=.10):
     """The line without the small wobbles of tracing, which reflections would show, in steps of 1 cm."""
     line = np.asarray(line, float); run = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(line, axis=0).T))]); at = np.arange(-.3, run[-1] + .3, .01)
     ends = lambda v: np.interp(at, run, v) + np.where(at < 0, at * (v[3] - v[0]) / run[3], 0) + np.where(at > run[-1], (at - run[-1]) * (v[-1] - v[-4]) / (run[-1] - run[-4]), 0)
-    p = np.stack([ends(v) for v in line.T], 1); w = np.exp(-np.linspace(-2, 2, int(4 * reach / .01) | 1) ** 2 / 2); w /= w.sum(); k = len(w) // 2
+    p = np.stack([ends(v) for v in line.T], 1); w = np.exp(-np.linspace(-2, 2, int(4 * reach / .01) | 1) ** 2 / 2); w /= w.sum()
     return np.stack([np.convolve(v, w, 'valid') for v in p.T], 1)
 
 

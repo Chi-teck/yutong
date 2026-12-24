@@ -67,8 +67,8 @@ def floors():
     made += [wood('well', [(5.575, STAIR, F), (5.575, -.80, F), (5.575, -.80, F - .62), (5.575, STAIR, F - .62)][::-1], 1), wood('well', [(5.675, -.79, F), (5.675, -1.215, F), (5.675, -1.215, F - .62), (5.675, -.79, F - .62)][::-1], 1)]
     # up to the saloon
     a, b = 4.89, 4.62; h = (1.50 - F) / 3
-    for x, back, z in ((a, b, F + h), (b, 4.34, F + 2 * h), (4.34, 4.15, F + 3 * h)):
-        made += [wood('tread', [(back, .40, z), (back, STAIR, z), (x, STAIR, z), (x, .40, z)], 0), wood('riser', [(x, STAIR, z - h), (x, .40, z - h), (x, .40, z), (x, STAIR, z)], 1)]
+    for x, rear, z in ((a, b, F + h), (b, 4.34, F + 2 * h), (4.34, 4.15, F + 3 * h)):
+        made += [wood('tread', [(rear, .40, z), (rear, STAIR, z), (x, STAIR, z), (x, .40, z)], 0), wood('riser', [(x, STAIR, z - h), (x, .40, z - h), (x, .40, z), (x, STAIR, z)], 1)]
     made += [wood('podium', [(4.48, .40, F), (4.48, 1.20, F), (4.48, 1.20, PODIUM), (4.48, .40, PODIUM)], 1), wood('podium', [(4.15, .40, F + h), (4.48, .40, F + h), (4.48, .40, PODIUM), (4.15, .40, PODIUM)][::-1], 0), wood('podium', [(4.15, 1.20, PODIUM), (4.15, .40, PODIUM), (4.48, .40, PODIUM), (4.48, 1.20, PODIUM)], 0)]
     kit.join('cab_floor', made)
     strips = [edge('strip', (4.30, STAIR, F), (5.59, STAIR, F)), edge('strip', (5.59, STAIR, F), (5.59, -.80, F)), edge('strip', (5.59, -.80, F), (5.685, -.94, F)), edge('strip', (5.685, -.94, F), (5.685, -1.17, F)), edge('strip', (4.76, -.68, F - .20), (5.67, -.68, F - .20)), edge('strip', (4.76, -.93, F - .40), (5.67, -.93, F - .40)),
@@ -80,10 +80,10 @@ def partition():
     """Behind the driver: a frame of light tube with a dark panel. Behind the front door: a tall cabinet."""
     x = 4.445; pipe('partition_frame', [(x, .335, PODIUM), (x, .335, 2.515), (x, 1.135, 2.515), (x, 1.135, PODIUM)], .0165, 'in_light', .085, 14)
     P = Plane((x, .735, 2.075), (1, 0, 0), (0, 1, 0)); slab('partition_panel', P, box(.375, .385, .05), -.012, .012, 'in_black', .005, .10); slab('partition_panel_back', Plane((x, .735, 2.075), (-1, 0, 0), (0, -1, 0)), box(.375, .385, .05), .010, .012, 'in_black', .002, .10)
-    B = kit.box('cabinet', (4.24, 4.75), (-1.19, -.44), (F - .62, 2.50), 'in_grey', .012); C = CABINET_DOOR; slab('cabinet_up', C, box(.325, .245, .008), 0, .004, 'in_grey', .002); picture('cabinet_sign', C.part(-.250, -.195, h=.0045), .060, .027, 'sign')
+    kit.box('cabinet', (4.24, 4.75), (-1.19, -.44), (F - .62, 2.50), 'in_grey', .012); C = CABINET_DOOR; slab('cabinet_up', C, box(.325, .245, .008), 0, .004, 'in_grey', .002); picture('cabinet_sign', C.part(-.250, -.195, h=.0045), .060, .027, 'sign')
     slab('cabinet_lock', C.part(-.290, .02), box(.013, .030, .005), 0, .010, 'in_black', .002); q = Plane((4.7502, -.785, 1.76), (1, 0, 0), (0, 1, 0)); slab('cabinet_low', q, box(.325, .200, .008), 0, .004, 'in_grey', .002)
     kit.join('cabinet_slots', [slab('slot', q.part(-.17, v), box(.125, .006, .003, n=2), .003, .0046, 'in_deep', .0005) for v in np.linspace(-.120, .150, 9)])
-    pipe('door_rail', [(4.90, -.395, F), (4.90, -.395, 1.89), (4.90, -.530, 1.89)], .0155, 'in_light', .055); box_low = kit.box('podium_right', (4.15, 4.74), (-1.19, STAIR), (F - .62, PODIUM - .30), 'in_grey', .01)
+    pipe('door_rail', [(4.90, -.395, F), (4.90, -.395, 1.89), (4.90, -.530, 1.89)], .0155, 'in_light', .055); kit.box('podium_right', (4.15, 4.74), (-1.19, STAIR), (F - .62, PODIUM - .30), 'in_grey', .01)
 
 
 def guide_seat():
@@ -93,7 +93,6 @@ def guide_seat():
 
 
 def on_the_walls():
-    made = []
     for side in (1, -1):                             # air outlets below the shelf over the window, and round lamps above the windscreen
         for i in range(6):
             vent(on_lining(side * (1.70 + .098 * i), 2.665, .001), .0270, 'in_light', 24, 'in_light')

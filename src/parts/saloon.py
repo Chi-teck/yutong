@@ -7,9 +7,9 @@ import shell
 import sizes as s
 from dashboard import Plane, back, box, picture, pipe, slab
 from letters import text
-from lines import END, LINE, join, rounded
+from lines import END, join, rounded
 from panels import rear_panel, windows
-from seats import INNER, LEFT, OUTER, PODIUM, RIGHT
+from seats import LEFT, PODIUM, RIGHT
 from skin import fill, offset, patch
 
 FRONT, BACK = 4.20, -5.98                            # X where the driver's area begins and of the rear wall

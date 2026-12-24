@@ -67,7 +67,7 @@ def cushion():
     wide = curve(x, [(4.655, .238), (4.80, .254), (5.02, .257), (5.12, .244), (front, .226)]); seam = curve(x, [(4.655, .160), (4.85, .172), (5.0, .180), (5.10, .192), (front, .196)]); crest = curve(x, [(4.655, .020), (4.80, .040), (4.90, .042), (5.03, .026), (5.13, .004), (front, 0)])
     k = np.array([0, .34, .67]); rows = []
     for x0, z0, w, e, b in zip(x, top, wide, seam, crest):
-        bend = np.array([.3, .62, .85, 1, 1, 1]); y = np.concatenate([k * (e - SEAM), [e - SEAM, e, e + SEAM], e + SEAM + (w - e - SEAM) * np.array([.22, .45, .68, .85, .95, 1]), [w + .004, w + .002, w - .012]])
+        y = np.concatenate([k * (e - SEAM), [e - SEAM, e, e + SEAM], e + SEAM + (w - e - SEAM) * np.array([.22, .45, .68, .85, .95, 1]), [w + .004, w + .002, w - .012]])
         rise = np.concatenate([.004 * (y[:3] / e) ** 2, [.004, .0005, .007], .007 + b * np.array([.45, .85, 1, .90, .70, .40]) - .030 * np.array([0, 0, .02, .16, .42, .85]), [-.055, -.095, BOTTOM - s.SEAT_TOP]])
         z = BOTTOM + (np.maximum(s.SEAT_TOP + rise, BOTTOM) - BOTTOM) * (z0 - BOTTOM) / .135
         rows.append(np.stack([x0 - .075 * ramp(4.90, front, x0) * (y / .226) ** 5, y, z], 1))

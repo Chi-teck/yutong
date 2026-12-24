@@ -1,0 +1,4 @@
+# Only real mistakes: broken syntax, unknown names, unused imports and variables. No style rules and no formatter,
+# they would rewrite the compact way this code is written.
+[lint]
+select = ["F", "E9", "PLE"]

@@ -140,7 +140,7 @@ def column():
     # the ignition lock at the right, below the wheel
     lock = at(.185, -.012) + (0, -.0555, 0); way = np.array((-.10, -1, .05))
     black = kit.turned('lock_ring', lock, [(.022, -.004), (.022, .004), (.019, .007), (.0150, .007), (.0145, .003), (0, .003)], 'in_black', axis=way, segments=22)
-    barrel = kit.turned('steering_lock', lock, [(.0125, .002), (.0125, .0068), (.0112, .0080), (0, .0080)], 'in_chrome', axis=way, segments=22)
+    kit.turned('steering_lock', lock, [(.0125, .002), (.0125, .0068), (.0112, .0080), (0, .0080)], 'in_chrome', axis=way, segments=22)
     slot = kit.box('steering_slot', (-.0011, .0011), (-.0012, .0012), (-.0060, .0060), 'in_deep'); slot.location = lock + way / np.linalg.norm(way) * .0081
     return [shroud, casing, foot, *stalks, black], bellows
 
@@ -148,7 +148,7 @@ def column():
 def pedal(name, foot, lean, wide, long, ribs, sag=.004):
     """A plate that leans forwards, with ribs across it. foot: the middle of its lower edge; lean: degrees over the floor. Returns the plate and the ribs."""
     a = np.radians(lean); up, out, across = np.array((np.cos(a), 0, np.sin(a))), np.array((-np.sin(a), 0, np.cos(a))), np.array((0, -1., 0)); at = lambda x, y, z: np.array(foot) + across * x + up * y + out * z
-    k = np.linspace(0, 1, 7); bend = lambda y: sag * np.sin(np.pi * np.clip(y / long, 0, 1)); o = outline([((-wide / 2, 0), .010), ((wide / 2, 0), .010), ((wide / 2 * .94, long), .012), ((-wide / 2 * .94, long), .012)], 5)
+    bend = lambda y: sag * np.sin(np.pi * np.clip(y / long, 0, 1)); o = outline([((-wide / 2, 0), .010), ((wide / 2, 0), .010), ((wide / 2 * .94, long), .012), ((-wide / 2 * .94, long), .012)], 5)
     rows = [(1, -.012), (1, -.002), (.985, 0)]; v = np.concatenate([[at(x * m, (y - long / 2) * m + long / 2, bend(y) + z) for x, y in o] for m, z in rows]); n = len(o)
     f = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(rows) - 1) for j in range(n)] + [tuple(range((len(rows) - 1) * n, len(rows) * n)), tuple(range(n))[::-1]]
     plate = kit.sharp(kit.mesh(name, v.tolist(), f, 'in_black', smooth=True), 35); bars = []

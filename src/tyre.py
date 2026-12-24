@@ -28,7 +28,7 @@ def crown(y):
 
 def profile():
     """(y, radius, distance along the skin) around the tyre. Distances ignore the depth of the grooves, so the picture runs straight over them."""
-    top, along = [], []
+    top = []
     for g in sorted(GROOVES, reverse=True):
         for d, deep in EDGE:
             top.append((g + d, crown(g + d) - deep))

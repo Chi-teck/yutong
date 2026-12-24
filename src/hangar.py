@@ -310,7 +310,7 @@ def build():
     for x, y, yaw in ((9.2, 6.8, 12), (9.9, 7.3, -25), (-9.6, -7.2, 40), (-10.4, 6.6, 5)):
         with placed((x, y, 0), (0, 0, yaw)):
             things.cone()
-    red, blue, grey = 'cabinet_red', 'cabinet_blue', 'cabinet'; six = [1.5, 1.5, 1, 1, .7, .7]; seven = [2, 1.5, 1.5, 1, 1, .7, .7]
+    red, blue = 'cabinet_red', 'cabinet_blue'; six = [1.5, 1.5, 1, 1, .7, .7]; seven = [2, 1.5, 1.5, 1, 1, .7, .7]
     roof_at = lambda y: RIDGE - (RIDGE - EAVES) * abs(y) / WIDTH + .1
     at_walls = {
         left: [(-22.0, things.tyre_rack, 6), (-19.65, things.drums, ['drum_blue', 'drum_blue', 'drum_green']), (-10.35, things.bench, 2.4, 2, 2), (-8.35, things.cabinet, .72, .98, red, six), (-7.4, things.cabinet, .72, .98, red, seven, 0, .42), (-6.48, things.extinguisher),

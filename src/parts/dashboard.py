@@ -5,7 +5,7 @@ import numpy as np
 import kit
 import shell
 import sizes as s
-from lines import corner, even, join, rounded, spaced
+from lines import corner, even, join, rounded
 from skin import banded, fill, offset, ramp
 
 
@@ -169,7 +169,7 @@ def body():
     low = np.concatenate([n(S[:, 4], S[:, 8], 3), n(S[:, 8], S[:, 5], 4)[:, 1:], curve(S[:, 5], S[:, 5] * .3 + S[:, 6] * .7, S[:, 6], np.linspace(0, 1, 4))[:, 1:], n(S[:, 6], S[:, 7], 4)[:, 1:]], 1)
     sheet('dash_low', low, 'in_grey', 35, flip=True)
     # lid of the box in the upper side with its silver handle, and the line around it
-    run = np.arange(len(S)); at = lambda y, k: (lambda q: np.stack([np.interp(y, S[:, 1, 1], q[:, j]) for j in range(3)], 1))(deck([k])[:, 0]) if np.isscalar(k) else np.concatenate([at(np.array([a]), b) for a, b in zip(y, k)])
+    at = lambda y, k: (lambda q: np.stack([np.interp(y, S[:, 1, 1], q[:, j]) for j in range(3)], 1))(deck([k])[:, 0]) if np.isscalar(k) else np.concatenate([at(np.array([a]), b) for a, b in zip(y, k)])
     o = even(rounded([(-.42, .60), (-.30, .90), (.18, .86), (.27, .62), (.16, .34), (-.36, .36)], [.05, .05, .05, .05, .05, .05]), .012); c = np.concatenate([o, o[:1]]); a, b = (offset(c, d)[:-1] for d in (.0016, -.0016)); up = (0, 0, .0016)
     i = np.arange(len(o)); j = (i + 1) % len(o); kit.mesh('dash_lid', np.concatenate([at(*a.T) + up, at(*b.T) + up]).tolist(), np.stack([i, i + len(o), j + len(o), j], 1).tolist(), 'in_deep')
     q = at(np.array([-.075]), .70)[0]; e = at(np.array([-.075, -.075]), np.array([.62, .78])); side = at(np.array([-.12]), .70)[0] - at(np.array([-.03]), .70)[0]; grip = Plane(q, np.cross(side, e[0] - e[1]), side)
@@ -226,7 +226,7 @@ def switch_panel():
 
 def console():
     """The gear lever with its boot, the compartment, the climate unit, the cup holder, and the recorder below."""
-    P = SHELF; T = P.part(0, 0, -14); there = lambda u, v: (u * np.cos(np.radians(14)) - v * np.sin(np.radians(14)), u * np.sin(np.radians(14)) + v * np.cos(np.radians(14)))
+    P = SHELF
     boot = even(turned_left(rounded([(-.340, .166), (-.140, .130), (-.176, -.028), (-.262, -.030), (-.326, .035)], [.02, .012, .015, .045, .045])), .016); lift = .006
     rim('boot_frame', P, boot, .0058, lift - .010, lift + .006, 'in_silver'); slab('boot_floor', P, offset(np.concatenate([boot, boot[:1]]), .004)[:-1], -.004, lift, 'in_deep', .001)
     # leather boot: rings from the frame to the lever, with folds
@@ -268,7 +268,7 @@ def side_console():
 
 def glovebox():
     """What stands on the grey front at the door: the lid with its lock, the silver spear with a round outlet, the long black handle at the door."""
-    y = np.linspace(-1.165, -.42, 40); S = SECTIONS; face = lambda y, z: np.array([[np.interp(b, S[:, 5, 1], [np.interp(c, q[[7, 6, 5, 4], 2], q[[7, 6, 5, 4], 0]) for q in S]), b, c] for b, c in zip(np.atleast_1d(y), np.atleast_1d(z))])
+    S = SECTIONS; face = lambda y, z: np.array([[np.interp(b, S[:, 5, 1], [np.interp(c, q[[7, 6, 5, 4], 2], q[[7, 6, 5, 4], 0]) for q in S]), b, c] for b, c in zip(np.atleast_1d(y), np.atleast_1d(z))])
     o = even(rounded([(-1.120, 1.540), (-.720, 1.540), (-.600, 1.440), (-.600, 1.285), (-1.120, 1.285)], [.03, .05, .05, .04, .04]), .012); c = np.concatenate([o, o[:1]]); a, b = (offset(c, d)[:-1] for d in (.0018, -.0018)); i = np.arange(len(o)); j = (i + 1) % len(o)
     kit.mesh('box_line', (np.concatenate([face(*a.T), face(*b.T)]) - (.0022, 0, 0)).tolist(), np.stack([i, j, j + len(o), i + len(o)], 1).tolist(), 'in_deep')
     at = lambda y, z: Plane(face(y, z)[0], (-1, 0, .06), (0, -1, 0))

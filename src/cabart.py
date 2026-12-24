@@ -16,7 +16,7 @@ PLACES |= {'switch_' + n.strip('!'): (512 + i % 9 * CELL[0], 720 + i // 9 * CELL
 
 
 def draw():
-    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    from PIL import Image, ImageDraw, ImageFont
     K = 4; face = lambda size, bold=False: ImageFont.truetype('DejaVuSans-Bold.ttf' if bold else 'DejaVuSans.ttf', int(size * K))
     sheet = Image.new('RGB', (SIZE, SIZE), (20, 21, 23)); white, grey, blue, red = (232, 236, 238), (150, 156, 160), (40, 170, 225), (225, 40, 30)
 
