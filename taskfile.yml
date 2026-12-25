@@ -6,6 +6,12 @@ tasks:
     desc: Install the npm packages, once after cloning
     cmd: npm ci
 
+  build:
+    desc: Build everything, the bus, the light and the page, about 6.5 minutes
+    cmds:
+      - rm -f build/floor.webp                      # without it build.py works out the light too
+      - task: build:bus
+
   build:bus:
     desc: Model the bus in Blender and pack the page, about 3 minutes
     cmd: python3 src/build.py
