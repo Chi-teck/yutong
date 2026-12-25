@@ -6,19 +6,19 @@ tasks:
     desc: Install the npm packages, once after cloning
     cmd: npm ci
 
-  build:
-    desc: Model the bus in Blender and build the page, about 3 minutes
+  build:bus:
+    desc: Model the bus in Blender and pack the page, about 3 minutes
     cmd: python3 src/build.py
 
-  page:
-    desc: Rebuild only the page, with the bus of the last build
+  build:page:
+    desc: Only pack the page, with the bus and the light of the last build, about 5 seconds
     preconditions: &built
       - sh: test -f build/bus.blend -a -f build/bus.glb
-        msg: 'The bus is not built yet, run "task build" first'
+        msg: 'The bus is not built yet, run "task build:bus" first'
     cmd: python3 src/build.py page
 
-  light:
-    desc: Work out the light of the hangar again, about 3.5 minutes
+  build:light:
+    desc: Work out the light of the hangar again and pack the page, about 3.5 minutes
     preconditions: *built
     cmd: python3 src/build.py light
 
@@ -26,7 +26,7 @@ tasks:
     desc: Open the finished page in the default browser
     preconditions:
       - sh: test -f dist/yutong.html
-        msg: 'The page is not built yet, run "task build" first'
+        msg: 'The page is not built yet, run "task build:bus" first'
     cmd: xdg-open dist/yutong.html
 
   lint:
@@ -37,7 +37,7 @@ tasks:
     desc: Put the finished page online at https://chi-teck.github.io/yutong/
     preconditions:
       - sh: test -f dist/yutong.html
-        msg: 'The page is not built yet, run "task build" first'
+        msg: 'The page is not built yet, run "task build:bus" first'
     cmds:
       # The page goes out as the only commit of a new repository, so old pages pile up neither here nor on GitHub
       - rm -rf build/site

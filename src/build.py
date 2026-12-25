@@ -95,4 +95,4 @@ if __name__ == '__main__':
         light_picture('walls', 92); detail_picture(); light_picture('floor', 92)
     pack(WORK / 'bus.glb')
     if newer := [name for name in ('hangar.py', 'things.py', 'shapes.py') if (HERE / name).stat().st_mtime > light.stat().st_mtime]:
-        print(f'The page still has the old hangar: {", ".join(newer)} changed after it was made. Run "task light" to make it again.')
+        print(f'The page still has the old hangar: {", ".join(newer)} changed after it was made. Run "task build:light" to make it again.')
