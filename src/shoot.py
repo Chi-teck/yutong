@@ -64,12 +64,12 @@ if __name__ == '__main__':
             await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));   // the page reacts to its new size
             for (const shot of %s) {
               await page.evaluate(({ fov, position, up, at }) => {
-                const { renderer, camera, still } = view;
+                const { renderer, camera, drawStill } = view;
                 renderer.setAnimationLoop(null);
                 document.getElementById('bottom').hidden = true;
                 camera.fov = fov; camera.updateProjectionMatrix();
                 camera.position.set(...position); camera.up.set(...up); camera.lookAt(...at);
-                still();
+                drawStill();
               }, shot);
               await page.screenshot({ path: shot.path });
             } }''' % (json.dumps(str(out / 'page.png')), measure.W, measure.H, json.dumps(shots)))
