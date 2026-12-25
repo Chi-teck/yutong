@@ -28,6 +28,7 @@ The result is `dist/yutong.html`, a file of about 18 MB. Open it in a browser; i
 - `task build:page` rebuilds only the page in 5 seconds, after changes in `src/page`.
 - `task build:light` works out the light again in 3.5 minutes, after changes in the hangar or in the outline of the bus.
   If the bus changed, run `task build:bus` first.
+- `task clean` deletes everything that was built. Run `task build` after it.
 
 ## License
 

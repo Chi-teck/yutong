@@ -28,6 +28,10 @@ tasks:
     preconditions: *built
     cmd: python3 src/build.py light
 
+  clean:
+    desc: Delete everything that was built, the directories build and dist
+    cmd: rm -rf build dist
+
   open:
     desc: Open the finished page in the default browser
     preconditions:
